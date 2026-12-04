@@ -1,0 +1,17 @@
+cenario,modelo_a,modelo_b,metrica,delta,ci_low,ci_high,p_le_0,significativo_95
+Cenário A,gradient_boosting,logistic_l2,roc_auc,0.018846,0.012909,0.024536,0.000000,True
+Cenário A,gradient_boosting,logistic_l2,pr_auc,0.019512,0.012205,0.025932,0.000000,True
+Cenário A,gradient_boosting,logistic_l1,roc_auc,0.018665,0.012773,0.024484,0.000000,True
+Cenário A,gradient_boosting,logistic_l1,pr_auc,0.018981,0.011733,0.025688,0.000000,True
+Cenário A,random_forest,logistic_l2,roc_auc,0.016374,0.010454,0.022107,0.000000,True
+Cenário A,random_forest,logistic_l2,pr_auc,0.022616,0.015112,0.029644,0.000000,True
+Cenário A,random_forest,logistic_l1,roc_auc,0.016192,0.010410,0.021539,0.000000,True
+Cenário A,random_forest,logistic_l1,pr_auc,0.022084,0.014697,0.029006,0.000000,True
+Cenário B,gradient_boosting,random_forest,roc_auc,0.002472,-0.001990,0.007175,0.145000,False
+Cenário B,gradient_boosting,random_forest,pr_auc,-0.003104,-0.009112,0.003024,0.843000,False
+Ensemble vs. melhor base,gradient_boosting,mlp,roc_auc,0.005116,0.000512,0.010252,0.014500,True
+Ensemble vs. melhor base,gradient_boosting,mlp,pr_auc,0.006342,0.000022,0.012973,0.025000,True
+Ensemble vs. melhor base,random_forest,mlp,roc_auc,0.002644,-0.002229,0.007667,0.149000,False
+Ensemble vs. melhor base,random_forest,mlp,pr_auc,0.009445,0.002490,0.016489,0.002000,True
+Não-linearidade,mlp,logistic_l2,roc_auc,0.013730,0.008409,0.019140,0.000000,True
+Não-linearidade,mlp,logistic_l2,pr_auc,0.013171,0.006663,0.019643,0.000000,True

@@ -1,0 +1,13 @@
+feature,beta,abs_beta,odds_ratio,variavel_original,no_top10_ensemble,rank_mda_gb
+admission_source_id_ID_20,0.519943,0.519943,1.681932,admission_source_id,True,2
+admission_type_id_ID_6,0.481038,0.481038,1.617752,admission_type_id,True,6
+admission_source_id_ID_4,-0.367542,0.367542,0.692434,admission_source_id,True,2
+discharge_disposition_id_ID_22,0.315194,0.315194,1.370525,discharge_disposition_id,True,9
+diabetesMed_Yes,0.297557,0.297557,1.346565,diabetesMed,True,4
+admission_source_id_ID_7,0.295569,0.295569,1.343891,admission_source_id,True,2
+admission_source_id_ID_3,0.294353,0.294353,1.342258,admission_source_id,True,2
+number_inpatient,0.283257,0.283257,1.327446,number_inpatient,True,1
+discharge_disposition_id_ID_5,0.258503,0.258503,1.294989,discharge_disposition_id,True,9
+discharge_disposition_id_ID_25,-0.256216,0.256216,0.773975,discharge_disposition_id,True,9
+diag_1_Neoplasms,-0.237214,0.237214,0.788822,diag_1,True,8
+admission_type_id_ID_8,-0.227677,0.227677,0.796381,admission_type_id,True,6
