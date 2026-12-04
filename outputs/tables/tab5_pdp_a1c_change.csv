@@ -1,0 +1,9 @@
+A1Cresult,A1Cresult_rotulo,change,pd,taxa_observada_treino,n_treino
+None,Nao medido,No,0.417939,0.398002,22819
+None,Nao medido,Ch,0.412058,0.430724,17192
+Norm,Normal,No,0.369399,0.331565,1508
+Norm,Normal,Ch,0.374033,0.408969,1115
+>7,>7,No,0.370579,0.354207,1022
+>7,>7,Ch,0.364839,0.409736,986
+>8,>8,No,0.411132,0.390293,1504
+>8,>8,Ch,0.405503,0.408228,2844

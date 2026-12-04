@@ -1,0 +1,4 @@
+calibrador,oof_brier,oof_log_loss,oof_ece
+none,0.219652,0.629432,0.015787
+platt,0.219617,0.629405,0.013951
+isotonic,0.219874,0.633280,0.010894
