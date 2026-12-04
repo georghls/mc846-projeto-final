@@ -1,0 +1,4 @@
+particao,n_pacientes,proporcao,positivos,prevalencia
+Treino,48990,0.699987,19957,0.407369
+Validação,10498,0.149999,4277,0.407411
+Teste Independente,10499,0.150014,4277,0.407372

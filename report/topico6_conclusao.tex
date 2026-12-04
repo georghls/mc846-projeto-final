@@ -1,0 +1,113 @@
+% =====================================================================
+% Seção 6 — Conclusão e Diagnóstico Crítico
+% Arquivo: topico6_conclusao.tex  (incluído via \input no main.tex)
+% Números conferidos automaticamente por src/report_check.py
+% Nova referência usada: gutierrez2017causal (bibitems_secao6.tex)
+% =====================================================================
+
+\section{Conclusão e Diagnóstico Crítico}
+\label{sec:conclusao}
+
+\subsection{Síntese e Veredito da Hipótese Prévia}
+\label{subsec:veredito}
+
+O \textbf{Gradient Boosting (LightGBM)}, selecionado apenas na Validação, é o
+Modelo Campeão também no Teste Independente: ROC-AUC $= 0{,}660$
+(IC $95\%$ $[0{,}649;\,0{,}670]$), PR-AUC $= 0{,}563$ e Brier $= 0{,}2228$,
+contra $0{,}2414$ do baseline majoritário
+(Tabela~\ref{tab:resultados_teste}). Em ROC-AUC, o ganho é de $+0{,}019$ sobre a
+Logística, $+0{,}030$ sobre a CART podada e $+0{,}005$ sobre o MLP. Confrontado
+com os critérios formais da Seção~\ref{subsec:hipotese_previa}:
+
+\begin{sloppypar}
+\begin{itemize}
+    \item \textbf{Cenário A (fronteira log-linear) — não ocorreu.} Os dois
+    \textit{Ensembles} superaram a Logística $L_1$/$L_2$ com IC \textit{bootstrap}
+    estritamente positivo ($\Delta\text{AUC}_{\text{GB}-L_2} = +0{,}0188$,
+    IC $[+0{,}0129;\,+0{,}0245]$; $\Delta\text{AUC}_{\text{RF}-L_2} = +0{,}0164$,
+    IC $[+0{,}0105;\,+0{,}0221]$). A decomposição da
+    Seção~\ref{subsec:decomposicao_empirica} localiza a diferença no
+    \textbf{viés} ($0{,}2251$ vs.\ $0{,}2190$), e o GB restrito a \textit{stumps}
+    (modelo aditivo) cai ao nível da Logística: o ganho vem de interações.
+    \item \textbf{Cenário B (domínio de ruído puro) — não ocorreu.} O Gradient
+    Boosting não foi superado pela Random Forest
+    ($\Delta\text{AUC}_{\text{GB}-\text{RF}} = +0{,}0025$, IC
+    $[-0{,}0020;\,+0{,}0072]$; $\Delta\text{PR-AUC} = -0{,}0031$, IC
+    $[-0{,}0091;\,+0{,}0030]$). Não houve sinal de sobreajuste ao ruído
+    $\sigma_\varepsilon^2$: a variância do GB, embora $3\times$ a da RF
+    ($0{,}0016$ vs.\ $0{,}0005$), foi compensada pelo menor viés.
+\end{itemize}
+\end{sloppypar}
+
+A hipótese \textbf{sobreviveu aos dois testes de falseamento}. A previsão
+central se confirmou com uma ressalva: a vantagem dos \textit{Ensembles} sobre o
+MLP regularizado é pequena (significativa só para o GB em ROC-AUC). O resultado
+de maior impacto prático, porém, veio da decisão, não do modelo: no Teste, trocar
+$\tau = 0{,}50$ por $\tau^*$ evita $\text{R\$ } 199$ por paciente, enquanto trocar
+o pior pelo melhor modelo em $\tau^*$ economiza apenas $\text{R\$ } 6$.
+
+\subsection{Diagnóstico Crítico e Limitações}
+\label{subsec:diagnostico}
+
+\textbf{Teto informacional ($\sigma_\varepsilon^2$).} Quatro famílias
+não-lineares distintas (MLP, RF, GB e, com poda, a CART) convergem para
+$\text{ROC-AUC} \approx 0{,}63$--$0{,}66$, e o Campeão reduz o Brier do baseline
+em apenas $7{,}7\%$. O limite, portanto, está nos \textbf{dados}, não na
+capacidade dos modelos. Faltam ao prontuário administrativo os principais
+confundidores da readmissão: \textbf{adesão medicamentosa pós-alta},
+\textbf{suporte familiar}, \textbf{determinantes socioeconômicos} (o único
+\textit{proxy}, \texttt{payer\_code}, foi descartado por $39{,}6\%$ de ausência),
+\textbf{dose exata de insulina} (a base registra apenas
+\textit{Up/Down/Steady/No}) e \textbf{gravidade fisiológica fina} (sem sinais
+vitais nem valores laboratoriais; HbA1c medida em só $16{,}7\%$ dos casos e
+\texttt{weight} ausente em $96{,}9\%$).
+
+\textbf{Limitações de desenho.} (i) \textit{Validade externa}: dados de hospitais
+dos EUA entre $1999$ e $2008$, avaliados com custos em reais da
+Seção~\ref{sec:contextualizacao_sanidade}. (ii) \textit{Desalinhamento do alvo}:
+o alvo inclui readmissões após $30$ dias, enquanto a eficácia $e = 0{,}18$ vem de
+ensaios de $30$ dias~\cite{leppin2014preventing}. (iii) \textit{Atalhos de
+registro}: códigos administrativos de dado ausente (\textit{``Not Mapped''},
+\textit{``NULL''}) estão entre os maiores $|\hat\beta_j|$ e mudariam de
+significado com qualquer alteração na prática de codificação. (iv)
+\textit{Otimismo de seleção}: \textit{tuning} e seleção usaram a mesma Validação,
+e o Campeão perdeu $0{,}016$ de AUC no Teste; validação cruzada aninhada mediria
+essa variância. (v) Não auditamos \textit{equidade} entre subgrupos de raça,
+sexo e idade. (vi) MDA e PDP descrevem \textbf{associações aprendidas}, não
+efeitos causais.
+
+\subsection{Implicações Operacionais e Trabalhos Futuros}
+\label{subsec:futuro}
+
+\textbf{Uso hospitalar.} Um protocolo de alta guiado pelo modelo deve: (1)
+pontuar o paciente na alta e acionar o acompanhamento se a probabilidade
+calibrada for $\ge \tau^* = C_{\text{int}}/(e\,C_{\text{readm}})$, recalculando
+$\tau^*$ sempre que custos ou eficácia mudarem e \textbf{nunca} usando
+$\tau = 0{,}50$; (2) monitorar \textit{data drift} nas variáveis de maior MDA
+(\texttt{number\_inpatient}, \texttt{admission\_source\_id}, idade) e na taxa de
+códigos ausentes; e (3) acompanhar ROC-AUC e ECE com rótulos defasados,
+\textbf{recalibrando} (Platt numa janela recente) e reestimando $\tau^*$
+periodicamente, com retreino quando a calibração degradar. No cenário central, o
+modelo funciona como \textbf{triagem negativa}: sinaliza $92\%$ dos pacientes e
+identifica os $\approx 8\%$ que podem dispensar o acompanhamento.
+
+\textbf{Extensões.} (i) Prever a readmissão \textbf{precoce} ($<30$ dias,
+\texttt{target\_mode="early\_30d"} em \texttt{src/data.py}). A prevalência cai
+para $8{,}98\%$ ($6.285$ pacientes), o que torna o PR-AUC central e desloca
+$\tau^*$, mas alinha o alvo à evidência de eficácia. (ii) Validação temporal
+(treinar em anos iniciais, testar nos finais) e validação cruzada aninhada. (iii)
+Auditoria de equidade e de calibração por subgrupo. (iv) Modelagem de
+\textit{uplift}~\cite{gutierrez2017causal}: estimar \textbf{quem se beneficia} da
+intervenção, e não apenas quem tem maior risco, abandonando a premissa de eficácia
+homogênea $e$.
+
+\textbf{Reprodutibilidade.} Todo o estudo é regenerado por
+\texttt{uv sync} seguido de \texttt{uv run python src/main.py}, que encadeia
+\texttt{data} $\rightarrow$ \texttt{preprocessing} $\rightarrow$ \texttt{models}
+$\rightarrow$ \texttt{ensembles\_analysis} $\rightarrow$ \texttt{evaluation} com
+\texttt{RANDOM\_SEED = 42} e confere automaticamente $73$ números publicados neste
+relatório contra as tabelas geradas (\texttt{src/report\_check.py}). Num teste a
+frio (ambiente recriado com \texttt{uv sync --frozen}, sem \texttt{outputs/}), o
+pipeline levou $22$ minutos em $2$ núcleos de CPU e reproduziu \textbf{exatamente}
+todas as métricas: as tabelas e predições coincidem célula a célula com as usadas
+neste relatório, exceto as colunas de tempo de execução, que dependem do hardware.

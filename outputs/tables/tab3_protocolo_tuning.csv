@@ -1,0 +1,7 @@
+modelo,familia,papel,estrategia,avaliacoes,espaco_total,metrica_selecao
+logistic_l2,Regressão Logística Ridge (L2),base,grid,5,5,roc_auc
+logistic_l1,Regressão Logística Lasso (L1),base,grid,5,5,roc_auc
+cart,Árvore de Decisão (CART),base,randomized,30,192,roc_auc
+mlp,Rede Neural Artificial (MLP),base,randomized,16,32,roc_auc
+random_forest,Random Forest (Bagging),ensemble,randomized,24,108,roc_auc
+gradient_boosting,Gradient Boosting (LightGBM / XGBoost),ensemble,randomized,30,576,roc_auc

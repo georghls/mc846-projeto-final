@@ -237,6 +237,134 @@ def get_feature_groups() -> dict[str, list[str]]:
     }
 
 
+def compute_sanity_summary(data_dir: str | Path = "data") -> pd.DataFrame:
+    """
+    Recalcula os números da auditoria de sanidade citados na Seção 1 (Tabela tab1).
+
+    Retorna um DataFrame (indicador, valor) com: dimensões brutas, pacientes únicos,
+    internações repetidas, óbitos/hospice removidos, gênero inválido, N e d finais,
+    prevalência do alvo (qualquer readmissão e <30 dias), percentuais de ausência das
+    colunas descartadas e assimetria (skewness) dos atributos de contagem.
+    """
+    raw = load_raw_diabetes(data_dir)
+    X, y = load_sanitized_data(data_dir)
+    _, y30 = load_sanitized_data(data_dir, target_mode="early_30d")
+    n_raw = len(raw)
+    rows: list[tuple[str, float]] = [
+        ("n_internacoes_brutas", n_raw),
+        ("n_atributos_brutos", raw.shape[1]),
+        ("n_pacientes_unicos_brutos", raw["patient_nbr"].nunique()),
+        ("n_internacoes_repetidas", n_raw - raw["patient_nbr"].nunique()),
+        ("n_obito_hospice", int(raw["discharge_disposition_id"].isin(EXPIRED_DISCHARGE_IDS).sum())),
+        ("pct_obito_hospice", 100 * raw["discharge_disposition_id"].isin(EXPIRED_DISCHARGE_IDS).mean()),
+        ("n_genero_invalido", int((raw["gender"] == "Unknown/Invalid").sum())),
+        ("N_final", len(X)),
+        ("d_final", X.shape[1]),
+        ("prevalencia_readmissao_pct", 100 * y.mean()),
+        ("n_readmitidos", int(y.sum())),
+        ("prevalencia_early_30d_pct", 100 * y30.mean()),
+        ("n_early_30d", int(y30.sum())),
+    ]
+    for col in ("weight", "medical_specialty", "payer_code", "race"):
+        rows.append((f"pct_ausente_{col}", 100 * raw[col].isna().mean()))
+    for col in ("A1Cresult", "max_glu_serum"):
+        rows.append((f"pct_none_{col}", 100 * (raw[col] == "None").mean()))
+    skew = X[NUMERIC_COUNT_COLS + ORDINAL_COLS].skew()
+    for col, v in skew.items():
+        rows.append((f"skew_{col}", float(v)))
+    return pd.DataFrame(rows, columns=["indicador", "valor"])
+
+
+def make_sanity_figure(
+    X: pd.DataFrame,
+    y: pd.Series,
+    path: str | Path = "outputs/figures/fig1_sanidade_dados.png",
+) -> Path:
+    """
+    Figura 1 da Seção 1 (portada de `topico1_sanidade_dados.ipynb`, mesmo layout e cores):
+    (a) distribuição marginal do alvo; (b) assimetria e saturação de risco de
+    `number_inpatient`; (c) interação HbA1c × mudança de medicação.
+    O valor de assimetria do título do painel (b) é calculado a partir dos dados.
+    """
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import numpy as np
+    import seaborn as sns
+
+    plt.rcParams.update({"font.size": 10, "axes.titlesize": 11, "axes.labelsize": 10, "figure.dpi": 150})
+    sns.set_style("whitegrid")
+    df = X.assign(target_readmitted=y.values)
+    fig, axes = plt.subplots(1, 3, figsize=(15.5, 4.6))
+
+    # Painel A
+    ax0 = axes[0]
+    class_counts = y.value_counts().sort_index()
+    class_pcts = class_counts / len(y) * 100
+    bars = ax0.bar(
+        ["Não Readmitido\n(y = 0)", "Readmitido\n(y = 1)"],
+        class_pcts.values,
+        color=["#2b5c8f", "#c44e52"],
+        width=0.55,
+        edgecolor="black",
+        alpha=0.9,
+    )
+    for bar, count, pct in zip(bars, class_counts.values, class_pcts.values):
+        ax0.text(
+            bar.get_x() + bar.get_width() / 2,
+            bar.get_height() + 1.8,
+            f"{pct:.2f}%\n(n = {count:,})",
+            ha="center", va="bottom", fontsize=9.5, fontweight="bold",
+        )
+    ax0.set_ylim(0, 72)
+    ax0.set_ylabel("Proporção da Coorte (%)")
+    ax0.set_title(f"(a) Distribuição Marginal do Alvo (N = {len(y):,})".replace(",", "."), fontweight="bold")
+
+    # Painel B
+    ax1 = axes[1]
+    df["inpatient_capped"] = df["number_inpatient"].clip(upper=5)
+    grp = df.groupby("inpatient_capped").agg(
+        n_patients=("target_readmitted", "count"), readm_rate=("target_readmitted", "mean")
+    )
+    labels_inp = ["0", "1", "2", "3", "4", "5+"]
+    ax1.bar(labels_inp, grp["n_patients"] / len(df) * 100, color="#7ea6ce", edgecolor="black", alpha=0.75,
+            label="% de Pacientes (Eixo Esq.)")
+    ax1.set_xlabel("Nº de Internações Hospitalares no Ano Anterior")
+    ax1.set_ylabel("Proporção de Pacientes (%)", color="#2b5c8f")
+    ax1.set_ylim(0, 95)
+    ax1_twin = ax1.twinx()
+    ax1_twin.plot(labels_inp, grp["readm_rate"] * 100, color="#b22222", marker="o", linewidth=2.3, markersize=6,
+                  label="Taxa de Readmissão % (Eixo Dir.)")
+    ax1_twin.set_ylabel("Taxa de Readmissão (%)", color="#b22222")
+    ax1_twin.set_ylim(30, 85)
+    ax1_twin.grid(False)
+    skew_inp = X["number_inpatient"].skew()
+    ax1.set_title(f"(b) Assimetria (Skew = {skew_inp:.2f}) e Saturação de Risco", fontweight="bold")
+
+    # Painel C
+    ax2 = axes[2]
+    order_a1c = ["None", "Norm", ">7", ">8"]
+    inter = df.groupby(["A1Cresult", "change"])["target_readmitted"].mean().unstack().loc[order_a1c] * 100
+    x_idx = np.arange(len(order_a1c))
+    w = 0.35
+    ax2.bar(x_idx - w / 2, inter["No"], width=w, label="Sem Mudança ('No')", color="#4c72b0", edgecolor="black")
+    ax2.bar(x_idx + w / 2, inter["Ch"], width=w, label="Com Mudança ('Ch')", color="#dd8452", edgecolor="black")
+    ax2.set_xticks(x_idx)
+    ax2.set_xticklabels(["Não Realizado\n('None')", "Normal\n('Norm')", "Elevado\n('>7%')", "Severo\n('>8%')"])
+    ax2.set_ylabel("Taxa de Readmissão (%)")
+    ax2.set_ylim(30, 50)
+    ax2.legend(title="Ajuste Terapêutico", frameon=True, fontsize=8.5)
+    ax2.set_title("(c) Interação Exame HbA1c × Mudança de Medicação", fontweight="bold")
+
+    plt.tight_layout()
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    plt.savefig(path, dpi=300, bbox_inches="tight")
+    plt.close(fig)
+    return path
+
+
 if __name__ == "__main__":
     X_clean, y_clean = load_sanitized_data()
     grupos = get_feature_groups()
