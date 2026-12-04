@@ -1,0 +1,10 @@
+comparacao,modelo_a,modelo_b,delta_auc,ci_low,ci_high,p_le_0,significativo_95
+Cenário B (GB vs. RF),gradient_boosting,random_forest,0.004736,-0.000004,0.009386,0.025500,False
+Cenário A (GB vs. L2),gradient_boosting,logistic_l2,0.024661,0.018879,0.030283,0.000000,True
+Cenário A (GB vs. L1),gradient_boosting,logistic_l1,0.024910,0.019160,0.030576,0.000000,True
+Cenário A (RF vs. L2),random_forest,logistic_l2,0.019925,0.014017,0.025524,0.000000,True
+Cenário A (RF vs. L1),random_forest,logistic_l1,0.020175,0.014424,0.025620,0.000000,True
+Ensemble vs. melhor base (GB vs. MLP),gradient_boosting,mlp,0.005042,-0.000119,0.009959,0.030500,False
+Ensemble vs. melhor base (RF vs. MLP),random_forest,mlp,0.000306,-0.004787,0.005164,0.449000,False
+Bagging vs. árvore única (RF vs. CART podada),random_forest,cart,0.035447,0.028309,0.042398,0.000000,True
+Não-linearidade (MLP vs. L2),mlp,logistic_l2,0.019619,0.014121,0.025034,0.000000,True
