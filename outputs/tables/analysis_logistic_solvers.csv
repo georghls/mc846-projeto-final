@@ -1,0 +1,6 @@
+penalty,solver,C,max_iter,n_iter,converged,fit_time_s,val_roc_auc,n_nonzero_coef
+L2,lbfgs,0.100000,1000,87,True,0.430537,0.650834,158
+L2,liblinear,0.100000,1000,9,True,0.609423,0.650919,158
+L1,liblinear,0.100000,1000,30,True,4.795883,0.650642,83
+L2,saga,0.100000,1000,1000,False,86.957594,0.650950,158
+L1,saga,0.100000,1000,580,True,52.441341,0.650477,79

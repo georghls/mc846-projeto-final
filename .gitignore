@@ -11,3 +11,8 @@ data/*.zip
 # Arquivos de sistema
 .DS_Store
 Thumbs.db
+
+# Artefatos pesados de modelos ajustados (regeneráveis com `python -m src.models`)
+outputs/models/
+outputs/tables/quick/
+outputs/figures/quick/

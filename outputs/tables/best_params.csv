@@ -1,0 +1,10 @@
+model_key,model__strategy,model__ccp_alpha,model__max_depth,model__min_samples_leaf,model__C,model__max_iter,model__criterion,model__learning_rate_init,model__hidden_layer_sizes,model__early_stopping,model__alpha,model__n_estimators,model__max_features,model__subsample,model__min_child_samples,model__learning_rate,model__colsample_bytree,model__num_leaves
+dummy_majority,prior,,,,,,,,,,,,,,,,,
+dummy_stratified,stratified,,,,,,,,,,,,,,,,,
+cart_unrestricted,,0.0,None,1.0,,,,,,,,,,,,,,
+logistic_l2,,,,,0.1,1000.0,,,,,,,,,,,,
+logistic_l1,,,,,0.1,1000.0,,,,,,,,,,,,
+cart,,0.0001,20,100.0,,,gini,,,,,,,,,,,
+mlp,,,,,,,,0.003,"(64, 32)",True,0.01,,,,,,,
+random_forest,,,None,5.0,,,,,,,,300.0,sqrt,,,,,
+gradient_boosting,,,4,,,,,,,,,300.0,,0.8,100.0,0.1,1.0,16.0
