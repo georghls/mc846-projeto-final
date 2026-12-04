@@ -1,0 +1,74 @@
+secao,descricao,publicado,gerado,valor_bruto,valor_confere,presente_no_texto,status
+1,Internações brutas,101.766,101.766,101766.0,True,n/d (Overleaf),OK
+1,Pacientes únicos (brutos),71.518,71.518,71518.0,True,n/d (Overleaf),OK
+1,Internações repetidas removidas,30.248,30.248,30248.0,True,n/d (Overleaf),OK
+1,Óbitos/hospice removidos,2.423,2.423,2423.0,True,n/d (Overleaf),OK
+1,N final (pacientes únicos),69.987,69.987,69987.0,True,n/d (Overleaf),OK
+1,d final (atributos),42,42,42.0,True,n/d (Overleaf),OK
+1,Prevalência do alvo (%),"40{,}74","40{,}74",40.737566,True,n/d (Overleaf),OK
+1,Ausência em weight (%),"96{,}86","96{,}86",96.858479,True,n/d (Overleaf),OK
+1,'None' em A1Cresult (%),"83{,}28","83{,}28",83.277322,True,n/d (Overleaf),OK
+1,Skewness number_emergency,"21{,}23","21{,}23",21.230079,True,n/d (Overleaf),OK
+1,Skewness number_inpatient,"5{,}59","5{,}59",5.586717,True,n/d (Overleaf),OK
+3,Treino (pacientes),48.990,48.990,48990.0,True,n/d (Overleaf),OK
+3,Validação (pacientes),10.498,10.498,10498.0,True,n/d (Overleaf),OK
+3,Teste Independente (pacientes),10.499,10.499,10499.0,True,n/d (Overleaf),OK
+4,ROC-AUC val — Gradient Boosting,"0{,}676","0{,}676",0.675553,True,True,OK
+4,ROC-AUC val — Random Forest,"0{,}671","0{,}671",0.670817,True,True,OK
+4,ROC-AUC val — MLP,"0{,}671","0{,}671",0.670511,True,True,OK
+4,ROC-AUC val — Logística L2,"0{,}651","0{,}651",0.650892,True,True,OK
+4,ROC-AUC val — CART podada,"0{,}635","0{,}635",0.63537,True,True,OK
+4,ROC-AUC val — CART irrestrita,"0{,}540","0{,}540",0.539884,True,True,OK
+4,PR-AUC val — Gradient Boosting,"0{,}577","0{,}577",0.577441,True,True,OK
+4,Brier val — Gradient Boosting,"0{,}2197","0{,}2197",0.219652,True,True,OK
+4,Viés²+ruído — CART irrestrita,"0{,}2260","0{,}2260",0.225988,True,True,OK
+4,Viés²+ruído — CART podada,"0{,}2255","0{,}2255",0.225539,True,True,OK
+4,Variância — CART irrestrita,"0{,}2210","0{,}2210",0.221021,True,True,OK
+4,Viés²+ruído — Logística L2,"0{,}2251","0{,}2251",0.225106,True,True,OK
+4,Viés²+ruído — Gradient Boosting,"0{,}2190","0{,}2190",0.219028,True,True,OK
+4,Variância — Gradient Boosting,"0{,}0016","0{,}0016",0.001639,True,True,OK
+4,Variância — Random Forest,"0{,}0005","0{,}0005",0.000532,True,True,OK
+4,ρ inter-árvores (max_features=sqrt),"0{,}006","0{,}006",0.006192,True,True,OK
+4,ρ inter-árvores (max_features=1.0),"0{,}016","0{,}016",0.016097,True,True,OK
+4,ΔAUC val GB − L2,"0{,}0247","0{,}0247",0.024661,True,True,OK
+4,ΔAUC val GB − RF,"0{,}0047","0{,}0047",0.004736,True,True,OK
+4,Tempo de treino GB (s),"0{,}9","0{,}9",0.909941,True,True,OK
+5,ROC-AUC teste — Gradient Boosting,"0{,}660","0{,}660",0.659552,True,True,OK
+5,IC95% inferior — GB,"0{,}649","0{,}649",0.649439,True,True,OK
+5,IC95% superior — GB,"0{,}670","0{,}670",0.669901,True,True,OK
+5,ROC-AUC teste — Random Forest,"0{,}657","0{,}657",0.65708,True,True,OK
+5,ROC-AUC teste — MLP,"0{,}654","0{,}654",0.654436,True,True,OK
+5,ROC-AUC teste — Logística L2,"0{,}641","0{,}641",0.640705,True,True,OK
+5,PR-AUC teste — Random Forest,"0{,}566","0{,}566",0.56584,True,True,OK
+5,Brier teste — Gradient Boosting,"0{,}2228","0{,}2228",0.222846,True,True,OK
+5,ΔAUC teste GB − L2 (Cenário A),"0{,}0188","0{,}0188",0.018846,True,True,OK
+5,ΔAUC teste RF − L2 (Cenário A),"0{,}0164","0{,}0164",0.016374,True,True,OK
+5,ΔAUC teste GB − RF (Cenário B),"0{,}0025","0{,}0025",0.002472,True,True,OK
+5,ΔPR-AUC teste GB − RF (Cenário B),"0{,}0031","0{,}0031",-0.003104,True,True,OK
+5,ΔAUC teste GB − MLP,"0{,}0051","0{,}0051",0.005116,True,True,OK
+5,ECE teste — bruto,"0{,}010","0{,}010",0.010264,True,True,OK
+5,ECE teste — Platt,"0{,}013","0{,}013",0.012637,True,True,OK
+5,ECE teste — Isotônica,"0{,}023","0{,}023",0.022659,True,True,OK
+5,τ* empírico (Validação),"0{,}215","0{,}215",0.215,True,True,OK
+5,Custo/paciente — τ*,3.709,3.709,3709.008001,True,True,OK
+5,Custo/paciente — todos,3.715,3.715,3715.451472,True,True,OK
+5,Custo/paciente — ninguém,4.074,4.074,4073.721307,True,True,OK
+5,"Custo/paciente — τ = 0,50",3.908,3.908,3908.184113,True,True,OK
+5,Economia τ* vs. todos (R$/pac.),"6{,}4","6{,}4",6.443471,True,True,OK
+5,"FN em τ = 0,50",2.785,2.785,2785.0,True,True,OK
+5,Razão MDI/MDA — num_lab_procedures,"3{,}03","3{,}03",3.031706876317249,True,True,OK
+5,Razão MDI/MDA — number_inpatient,"0{,}24","0{,}24",0.23753739997817705,True,True,OK
+5,PDP number_inpatient = 0,"0{,}39","0{,}39",0.389834,True,True,OK
+5,PDP number_inpatient = 5,"0{,}81","0{,}81",0.810753,True,True,OK
+5,Latência GB (µs/paciente),"6{,}2","6{,}2",6.150538,True,True,OK
+5,Latência RF (µs/paciente),"32{,}8","32{,}8",32.753199,True,True,OK
+6,ROC-AUC teste — Campeão,"0{,}660","0{,}660",0.659552,True,True,OK
+6,ΔAUC teste GB − CART podada,"0{,}030","0{,}030",0.029806,True,True,OK
+6,IC95% inferior ΔAUC GB − L2,"0{,}0129","0{,}0129",0.012909,True,True,OK
+6,IC95% superior ΔAUC GB − RF,"0{,}0072","0{,}0072",0.007175,True,True,OK
+6,Redução do Brier vs. baseline (%),"7{,}7","7{,}7",7.6936459282578085,True,True,OK
+6,Ausência em payer_code (%),"39{,}6","39{,}6",39.557416,True,True,OK
+6,HbA1c medida (%),"16{,}7","16{,}7",16.722678000000002,True,True,OK
+6,Prevalência early_30d (%),"8{,}98","8{,}98",8.980239,True,True,OK
+6,Pacientes early_30d,6.285,6.285,6285.0,True,True,OK
+6,"Custo evitado τ* vs. τ = 0,50 (R$/pac.)",199,199,199.17611199999965,True,True,OK
